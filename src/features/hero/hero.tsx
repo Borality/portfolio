@@ -1,5 +1,4 @@
 import { ArrowDown, Github, Linkedin, Mail } from "lucide-react";
-import { Link } from "react-router";
 import { SocialIconButton } from "@/components/SocialIconButton";
 import { Button } from "@/components/ui/button";
 import { TextRoll } from "@/components/ui/text-roll";
@@ -34,16 +33,16 @@ export function Hero() {
 
 					<div className="flex flex-col sm:flex-row lg:gap-4 gap-3 lg:mb-8 mb-6">
 						<Button asChild size="lg" className="text-base">
-							<Link to="#contact">
+							<a href="mailto:charles-trangay-portfolio-contact.overfeed094@aleeas.com">
 								<Mail className="mr-2 h-4 w-4" />
 								Get In Touch
-							</Link>
+							</a>
 						</Button>
 						<Button asChild variant="outline" size="lg" className="text-base">
-							<Link to="#projects">
+							<a href="#projects">
 								View My Work
 								<ArrowDown className="ml-2 h-4 w-4" />
-							</Link>
+							</a>
 						</Button>
 					</div>
 
