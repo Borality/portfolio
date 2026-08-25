@@ -1,3 +1,4 @@
+import { motion } from "motion/react";
 import {
 	TbArrowUpRight,
 	TbBrandGithub,
@@ -5,7 +6,6 @@ import {
 	TbMail,
 	TbSparkles,
 } from "react-icons/tb";
-import { motion } from "motion/react";
 import { Button } from "@/components/ui/button";
 
 const socialLinks = [

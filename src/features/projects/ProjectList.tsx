@@ -1,5 +1,5 @@
-import { TbArrowUpRight, TbBrandGithub } from "react-icons/tb";
 import { motion } from "motion/react";
+import { TbArrowUpRight, TbBrandGithub } from "react-icons/tb";
 import { Button } from "@/components/ui/button";
 import {
 	Card,

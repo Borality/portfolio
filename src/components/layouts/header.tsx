@@ -1,5 +1,5 @@
-import { TbHome, TbLayoutKanban, TbMail } from "react-icons/tb";
 import React from "react";
+import { TbHome, TbLayoutKanban, TbMail } from "react-icons/tb";
 import { ModeToggle } from "@/components/mode-toggle";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";

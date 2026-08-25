@@ -1,4 +1,9 @@
-import { TbArrowDown, TbBrandGithub, TbBrandLinkedin, TbMail } from "react-icons/tb";
+import {
+	TbArrowDown,
+	TbBrandGithub,
+	TbBrandLinkedin,
+	TbMail,
+} from "react-icons/tb";
 import { SocialIconButton } from "@/components/SocialIconButton";
 import { Button } from "@/components/ui/button";
 import { TextRoll } from "@/components/ui/text-roll";

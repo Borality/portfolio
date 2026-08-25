@@ -1,5 +1,5 @@
-import { TbArrowLeft, TbHome, TbSearch } from "react-icons/tb";
 import { motion } from "motion/react";
+import { TbArrowLeft, TbHome, TbSearch } from "react-icons/tb";
 import { Link } from "react-router";
 
 const GRID_ITEMS = Array.from({ length: 9 }, (_, i) => `grid-item-${i}`);
