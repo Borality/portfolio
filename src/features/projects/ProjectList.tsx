@@ -1,4 +1,4 @@
-import { ArrowUpRight, Github } from "lucide-react";
+import { TbArrowUpRight, TbBrandGithub } from "react-icons/tb";
 import { motion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import {
@@ -87,7 +87,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
 										rel="noopener noreferrer"
 										aria-label={`View ${project.title} source code`}
 									>
-										<Github className="h-4 w-4 transition-transform duration-300 group-hover/btn:rotate-[-8deg] group-hover/btn:scale-110" />
+										<TbBrandGithub className="h-4 w-4 transition-transform duration-300 group-hover/btn:rotate-[-8deg] group-hover/btn:scale-110" />
 										Source
 									</a>
 								</Button>
@@ -100,7 +100,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
 											aria-label={`View ${project.title} live demo`}
 										>
 											Demo
-											<ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
+											<TbArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
 										</a>
 									</Button>
 								)}

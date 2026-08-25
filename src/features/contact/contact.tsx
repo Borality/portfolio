@@ -1,4 +1,10 @@
-import { ArrowUpRight, Github, Linkedin, Mail, Sparkles } from "lucide-react";
+import {
+	TbArrowUpRight,
+	TbBrandGithub,
+	TbBrandLinkedin,
+	TbMail,
+	TbSparkles,
+} from "react-icons/tb";
 import { motion } from "motion/react";
 import { Button } from "@/components/ui/button";
 
@@ -6,19 +12,19 @@ const socialLinks = [
 	{
 		name: "GitHub",
 		href: "https://github.com/Borality",
-		icon: Github,
+		icon: TbBrandGithub,
 		label: "View my code",
 	},
 	{
 		name: "LinkedIn",
 		href: "https://www.linkedin.com/in/charles-trangay/",
-		icon: Linkedin,
+		icon: TbBrandLinkedin,
 		label: "Connect with me",
 	},
 	{
 		name: "Email",
 		href: "mailto:charles-trangay-portfolio-contact.overfeed094@aleeas.com",
-		icon: Mail,
+		icon: TbMail,
 		label: "Send a message",
 	},
 ];
@@ -67,7 +73,7 @@ export function Contact() {
 						transition={{ duration: 0.4, delay: 0.1 }}
 						className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary"
 					>
-						<Sparkles className="h-3 w-3 animate-pulse" />
+						<TbSparkles className="h-3 w-3 animate-pulse" />
 						Available for work
 					</motion.span>
 
@@ -156,9 +162,9 @@ export function Contact() {
 					>
 						<Button asChild size="lg" className="group gap-3 px-8 text-base">
 							<a href="mailto:charles-trangay-portfolio-contact.overfeed094@aleeas.com">
-								<Mail className="h-4 w-4" />
+								<TbMail className="h-4 w-4" />
 								Get in touch
-								<ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+								<TbArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
 							</a>
 						</Button>
 					</motion.div>

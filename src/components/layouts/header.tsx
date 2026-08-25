@@ -1,13 +1,13 @@
-import { FolderKanban, Home, Mail } from "lucide-react";
+import { TbHome, TbLayoutKanban, TbMail } from "react-icons/tb";
 import React from "react";
 import { ModeToggle } from "@/components/mode-toggle";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const menuItems = [
-	{ name: "Home", href: "#hero", icon: Home },
-	{ name: "Projects", href: "#projects", icon: FolderKanban },
-	{ name: "Contact", href: "#contact", icon: Mail },
+	{ name: "Home", href: "#hero", icon: TbHome },
+	{ name: "Projects", href: "#projects", icon: TbLayoutKanban },
+	{ name: "Contact", href: "#contact", icon: TbMail },
 ];
 
 export const Header = () => {

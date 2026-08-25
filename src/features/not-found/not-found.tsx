@@ -1,4 +1,4 @@
-import { ArrowLeft, Home, Search } from "lucide-react";
+import { TbArrowLeft, TbHome, TbSearch } from "react-icons/tb";
 import { motion } from "motion/react";
 import { Link } from "react-router";
 
@@ -24,7 +24,7 @@ export function NotFound() {
 								repeatDelay: 3,
 							}}
 						>
-							<Search className="size-16 text-muted-foreground/50" />
+							<TbSearch className="size-16 text-muted-foreground/50" />
 						</motion.div>
 					</div>
 
@@ -66,7 +66,7 @@ export function NotFound() {
 							to="/"
 							className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-medium text-primary-foreground transition-colors hover:bg-primary/90"
 						>
-							<Home className="size-5" />
+							<TbHome className="size-5" />
 							Go Home
 						</Link>
 						<button
@@ -74,7 +74,7 @@ export function NotFound() {
 							onClick={() => window.history.back()}
 							className="inline-flex items-center justify-center gap-2 rounded-lg border border-input bg-background px-6 py-3 font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
 						>
-							<ArrowLeft className="size-5" />
+							<TbArrowLeft className="size-5" />
 							Go Back
 						</button>
 					</motion.div>
