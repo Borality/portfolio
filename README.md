@@ -62,12 +62,12 @@ Projects are defined in `src/data/projects.ts`:
 
 ```ts
 export type Project = {
-  title: string;
-  description: string;
-  image: string; // path from /public or a full URL
-  technologies: string[];
-  githubUrl: string;
-  liveUrl?: string;
+	title: string;
+	description: string;
+	image: string; // path from /public or a full URL
+	technologies: string[];
+	githubUrl: string;
+	liveUrl?: string;
 };
 ```
 
@@ -107,9 +107,9 @@ Notes:
 
 ```ts
 export default defineConfig({
-  base: '/<repo>/',
-  // ...
-})
+	base: "/<repo>/",
+	// ...
+});
 ```
 
 - Ensure your package manager in the workflow matches your local usage. The current workflow uses `npm ci && npm run build`. If you prefer pnpm, switch steps accordingly.
@@ -121,4 +121,3 @@ Once enabled in the repo settings (Pages: GitHub Actions), deployments will appe
 - Vite, React, React Router
 - Tailwind CSS, shadcn/ui, lucide-react
 - Biome
-
