@@ -1,0 +1,23 @@
+---
+import { profile } from "../data/profile";
+import Icon from "./Icon.astro";
+import SocialLinks from "./SocialLinks.astro";
+---
+
+<section id="contact" aria-labelledby="contact-heading" class="wrap flex min-h-[60svh] flex-col items-center justify-center border-t py-24 text-center lg:py-32">
+	<div data-reveal>
+		<h2 id="contact-heading" class="text-[clamp(3.7rem,9vw,8rem)] leading-none font-semibold tracking-[-.065em]">
+			Let’s talk<span class="text-orange">.</span>
+		</h2>
+		<p class="mx-auto mt-6 max-w-lg text-lg leading-relaxed text-muted">
+			I’m open to full-time roles and freelance projects. Tell me about your team and what you’re building.
+		</p>
+		<div class="mt-8 flex items-center justify-center gap-2">
+			<a href={profile.email} class="button mr-3 bg-foreground text-background hover:bg-action-hover">
+				Email me <Icon name="ArrowUpRight" />
+			</a>
+			<SocialLinks />
+		</div>
+		<p class="mt-6 text-sm text-muted">I typically respond within 24 hours.</p>
+	</div>
+</section>

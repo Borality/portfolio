@@ -1,0 +1,31 @@
+---
+import { profile } from "../data/profile";
+import Icon from "./Icon.astro";
+import Target from "./Target.astro";
+
+const [first, ...last] = profile.name.split(" ");
+---
+
+<section id="hero" aria-labelledby="home-heading" class="wrap grid items-center gap-5 pt-27 pb-14 sm:pt-34 md:grid-cols-2 md:gap-3 md:pb-22 lg:pt-36 lg:pb-20">
+	<div>
+		<a href="#contact" class="inline-flex min-h-8 items-center gap-3 font-mono text-xs tracking-wider uppercase hover:underline">
+			<span class="size-2 rounded-full bg-emerald-500 ring-4 ring-emerald-500/15"></span>Available for work
+		</a>
+		<h1 id="home-heading" class="mt-5 text-[clamp(4rem,18vw,6rem)] leading-[.89] font-bold tracking-[-.068em] md:text-[clamp(4rem,8.8vw,7.75rem)]">
+			{first}<br />{last.join(" ")}<span class="text-orange">.</span>
+		</h1>
+		<p class="mt-8 text-xl font-semibold tracking-tight lg:text-[1.75rem]">{profile.role.charAt(0).toUpperCase() + profile.role.slice(1)}</p>
+		<p class="mt-3 max-w-[28rem] text-base text-pretty leading-relaxed text-muted lg:text-lg">
+			I build web and mobile apps with React, Node.js and .NET, from the interface to the API.
+		</p>
+		<div class="mt-8 flex flex-wrap gap-3">
+			<a href="#projects" class="button group bg-foreground text-background hover:bg-action-hover">
+				View projects <Icon name="ArrowDown" class="size-4 transition-transform motion-safe:group-hover:translate-y-1" />
+			</a>
+			<a href={profile.email} class="button outline-button group">
+				Get in touch <Icon name="ArrowUpRight" class="size-4 transition-transform motion-safe:group-hover:translate-x-0.5" />
+			</a>
+		</div>
+	</div>
+	<Target />
+</section>
