@@ -1,0 +1,88 @@
+---
+import Analytics from "@vercel/analytics/astro";
+import Header from "../components/Header.astro";
+import Icon from "../components/Icon.astro";
+import { profile } from "../data/profile";
+import "../styles/global.css";
+
+interface Props {
+	notFound?: boolean;
+}
+
+const { notFound = false } = Astro.props;
+const title = `${profile.name} | ${notFound ? "Page Not Found" : "Full-Stack Software Engineer"}`;
+const description = `Explore ${profile.name}’s work as a ${profile.role}, from real-time file sharing and multiplayer trivia to booking systems and healthcare APIs.`;
+
+const preview = new URL("/share.jpg", Astro.site);
+const previewAlt = `${profile.name}, ${profile.role}, beside an arrow hitting a bullseye`;
+const person = {
+	"@context": "https://schema.org",
+	"@type": "Person",
+	name: profile.name,
+	jobTitle: profile.role,
+	url: Astro.site,
+	image: preview,
+	sameAs: [profile.github, profile.linkedin],
+};
+---
+
+<!doctype html>
+<html lang="en" class="motion-safe:scroll-smooth">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="color-scheme" content="light dark" />
+		<script is:inline>
+			try {
+				const saved = localStorage.getItem("portfolio-theme") ?? localStorage.getItem("vite-ui-theme");
+				if (saved === "dark" || saved === "light") {
+					document.documentElement.style.colorScheme = saved;
+					// Carry returning visitors’ theme choices across the migration.
+					if (localStorage.getItem("vite-ui-theme") !== null) {
+						localStorage.setItem("portfolio-theme", saved);
+						localStorage.removeItem("vite-ui-theme");
+					}
+				}
+			} catch {
+				// CSS follows the system when storage is unavailable.
+			}
+		</script>
+		<link rel="preload" href="/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+		<title>{title}</title>
+		<link rel="icon" type="image/svg+xml" href="/ct.svg" />
+		{notFound ? <meta name="robots" content="noindex" /> : (
+			<>
+				<meta name="description" content={description} />
+				<link rel="canonical" href={Astro.site} />
+				<meta property="og:type" content="website" />
+				<meta property="og:url" content={Astro.site} />
+				<meta property="og:title" content={title} />
+				<meta property="og:description" content={description} />
+				<meta property="og:image" content={preview} />
+				<meta property="og:image:width" content="1200" />
+				<meta property="og:image:height" content="630" />
+				<meta property="og:image:alt" content={previewAlt} />
+				<meta name="twitter:card" content="summary_large_image" />
+				<meta name="twitter:title" content={title} />
+				<meta name="twitter:description" content={description} />
+				<meta name="twitter:image" content={preview} />
+				<meta name="twitter:image:alt" content={previewAlt} />
+				<script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
+			</>
+		)}
+	</head>
+	<body class="bg-background text-foreground">
+		<a class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-30 focus:bg-background focus:p-3" href="#main">Skip to content</a>
+		<Header home={notFound ? import.meta.env.BASE_URL : ""} />
+		<main id="main" tabindex="-1">
+			<slot />
+		</main>
+		<footer class="wrap flex items-center justify-between gap-3 border-t py-7 text-sm text-muted">
+			<span>© {new Date().getFullYear()} {profile.name}</span>
+			<a href={notFound ? "/" : "#hero"} class="flex items-center gap-2 py-2 hover:text-foreground">
+				{notFound ? "Home" : "Back to top"} <Icon name="ArrowDown" class="size-4 rotate-180" />
+			</a>
+		</footer>
+		{import.meta.env.PROD && process.env.VERCEL === "1" && <Analytics />}
+	</body>
+</html>

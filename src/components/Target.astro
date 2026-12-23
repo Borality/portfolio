@@ -1,0 +1,102 @@
+<figure class="relative isolate mx-auto w-full max-w-[32rem] select-none lg:max-w-none">
+	<div class="plot absolute inset-0 -z-10"></div>
+	<svg id="target" viewBox="0 0 880 830" role="img" aria-label="An arrow in the center of an archery target" class="block w-full">
+		<g transform="translate(389 447)">
+		<g id="aim" transform="rotate(-36)">
+			<g id="board" stroke="currentColor" fill="var(--color-background)">
+				<!-- Offset outlines form the engraved edge of the disc. -->
+				{Array.from({length: 18}, (_, i) => (
+					<ellipse cx={i * 3 - 54} rx="254" ry="324" stroke-width="2" />
+				))}
+				<g transform="scale(.784 1)">
+					<circle r="324" stroke-width="4" />
+					<g id="dial">
+						{Array.from({length: 120}, (_, i) => (
+							<path transform={`rotate(${i * 3})`} d={i % 5 ? "M0 -315v8" : "M0 -315v20"} stroke-width={i % 5 ? 1.5 : 3} />
+						))}
+						<path fill="var(--color-orange)" stroke="none" d="M-10 -317h20L0 -290Z" />
+					</g>
+					{[283, 229, 175, 121].map((r, i) => (
+						<circle r={r} stroke-width="2.5" fill={i % 2 ? "var(--color-background)" : "currentColor"} />
+					))}
+					<circle r="84" stroke="none" fill="var(--color-orange)" />
+					<circle r="36" stroke="var(--color-background)" stroke-width="2" fill="none" />
+					<circle id="impact" r="74" stroke="var(--color-orange)" stroke-width="5" fill="none" opacity="0" />
+				</g>
+			</g>
+			<g id="arrow" fill="currentColor" stroke="var(--color-background)" stroke-width="2" stroke-linejoin="round">
+				<path d="M0 0 64 -24 53 -8H503V8H53L64 24Z" />
+				<path d="M334 -8 390 -53H502L446 -8ZM334 8 390 53H502L446 8Z" fill="var(--color-orange)" />
+				<path d="M365 -8 421 -53M392 -8 448 -53M419 -8 475 -53M365 8 421 53M392 8 448 53M419 8 475 53" fill="none" stroke-width="3" />
+				<path d="M76 -3H317" fill="none" opacity=".6" />
+			</g>
+		</g>
+		</g>
+	</svg>
+	<figcaption class="absolute inset-x-1 -bottom-3 flex items-center justify-between font-mono text-[11px] tracking-widest text-muted uppercase">
+		<span>Fig. 01 &nbsp; / &nbsp; Bullseye</span>
+		<button type="button" hidden id="shoot" class="inline-flex min-h-11 items-center gap-2 rounded-full px-2 uppercase hover:text-foreground">
+			<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+				<path d="M21 4v6h-6M20 9a9 9 0 1 0 0 7"/>
+			</svg>
+			Replay
+		</button>
+	</figcaption>
+</figure>
+
+<script>
+	const target = document.querySelector<SVGSVGElement>("#target")!;
+	const aim = target.querySelector<SVGGElement>("#aim")!;
+	const dial = target.querySelector<SVGGElement>("#dial")!;
+	const arrow = target.querySelector<SVGGElement>("#arrow")!;
+	const board = target.querySelector<SVGGElement>("#board")!;
+	const impact = target.querySelector<SVGCircleElement>("#impact")!;
+	const replay = document.querySelector<HTMLButtonElement>("#shoot")!;
+	const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+
+	let angle = -36;
+	function stop() {
+		for (const animation of target.getAnimations({ subtree: true })) animation.cancel();
+	}
+
+	function shoot() {
+		stop();
+		if (reduced.matches) return;
+
+		dial.animate([{ transform: "rotate(-120deg)" }, { transform: "rotate(0deg)" }],
+			{ duration: 900, easing: "cubic-bezier(.2,.8,.2,1)" });
+		arrow.animate([
+			{ transform: "translateX(710px)" },
+			{ transform: "translateX(0)", offset: .55 },
+			{ transform: "rotate(2deg)", offset: .63 },
+			{ transform: "rotate(-1deg)", offset: .74 },
+			{ transform: "rotate(.5deg)", offset: .86 },
+			{ transform: "rotate(0deg)" },
+		], { duration: 800 });
+		board.animate([
+			{ transform: "translateX(0)" },
+			{ transform: "translateX(-9px)", offset: .22 },
+			{ transform: "translateX(0)" },
+		], { delay: 440, duration: 240 });
+		impact.animate([
+			{ transform: "scale(1)", opacity: 1 },
+			{ transform: "scale(2.9)", opacity: 0 },
+		], { delay: 440, duration: 460, easing: "ease-out" });
+	}
+
+	function syncMotion() {
+		replay.hidden = reduced.matches;
+		if (reduced.matches) stop();
+	}
+	syncMotion();
+	reduced.addEventListener("change", syncMotion);
+	replay.addEventListener("click", () => {
+		const previous = angle;
+		angle = angle < -36 ? -25 : -47;
+		aim.setAttribute("transform", `rotate(${angle})`);
+		shoot();
+		aim.animate([{ transform: `rotate(${previous}deg)` }, { transform: `rotate(${angle}deg)` }],
+			{ duration: 400, easing: "ease-out" });
+	});
+	shoot();
+</script>

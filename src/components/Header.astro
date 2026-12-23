@@ -1,0 +1,87 @@
+---
+import Icon from "./Icon.astro";
+import SocialLinks from "./SocialLinks.astro";
+
+interface Props {
+	home: string;
+}
+const { home } = Astro.props;
+const links = [
+	{ label: "Home", id: "hero" },
+	{ label: "Projects", id: "projects" },
+	{ label: "Contact", id: "contact" },
+];
+---
+
+<header class="fixed inset-x-0 top-0 z-20 border-b bg-background/90 backdrop-blur-lg">
+	<nav aria-label="Main" class="wrap flex h-18 items-center justify-between sm:h-21">
+		<a href={import.meta.env.BASE_URL} aria-label="Home">
+			<img src="/ct.svg" alt="" width="62" height="40" class="w-11 sm:w-14" />
+		</a>
+		<ul class="flex gap-3 text-[13px] font-medium sm:absolute sm:left-1/2 sm:-translate-x-1/2 sm:gap-10 sm:text-[15px]">
+			{links.map(({label, id}) => (
+				<li><a href={`${home}#${id}`} class="relative block py-3 text-muted transition-colors hover:text-foreground aria-[current=location]:text-foreground aria-[current=location]:after:absolute aria-[current=location]:after:left-1/2 aria-[current=location]:after:bottom-1 aria-[current=location]:after:size-1.5 aria-[current=location]:after:-translate-x-1/2 aria-[current=location]:after:rounded-full aria-[current=location]:after:bg-orange">{label}</a></li>
+			))}
+		</ul>
+		<div class="flex items-center">
+			<div class="mr-4 hidden items-center gap-1 border-r pr-4 md:flex"><SocialLinks /></div>
+			<button id="theme" disabled type="button" aria-label="Dark mode" class="group relative grid size-9 place-items-center rounded-full border transition-colors hover:bg-accent disabled:invisible sm:size-10">
+				<Icon name="Moon" class="size-[18px] group-aria-pressed:hidden" />
+				<Icon name="Sun" class="hidden size-[18px] group-aria-pressed:block" />
+			</button>
+		</div>
+	</nav>
+</header>
+
+<script>
+	const toggle = document.querySelector<HTMLButtonElement>("#theme")!;
+	const root = document.documentElement;
+	const system = matchMedia("(prefers-color-scheme: dark)");
+	function isDark() {
+		return root.style.colorScheme ? root.style.colorScheme === "dark" : system.matches;
+	}
+	function syncToggle() {
+		toggle.setAttribute("aria-pressed", String(isDark()));
+	}
+	syncToggle();
+	toggle.disabled = false;
+	system.addEventListener("change", syncToggle);
+	function changeTheme() {
+		root.style.colorScheme = isDark() ? "light" : "dark";
+		syncToggle();
+		try {
+			localStorage.setItem("portfolio-theme", root.style.colorScheme);
+		} catch {
+			// The selection still works for the current page.
+		}
+	}
+	toggle.addEventListener("click", () => {
+		if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+			document.startViewTransition(changeTheme);
+		} else {
+			changeTheme();
+		}
+	});
+
+	const sections = document.querySelectorAll("main > section");
+	if (sections.length && "IntersectionObserver" in window) {
+		const links = document.querySelectorAll<HTMLAnchorElement>("nav ul a");
+		let observer: IntersectionObserver;
+		const trackSections = () => {
+			observer?.disconnect();
+			const top = Math.round(innerHeight * 0.45);
+			observer = new IntersectionObserver((entries) => {
+				for (const entry of entries) {
+					if (!entry.isIntersecting) continue;
+					for (const link of links) {
+						if (link.hash === `#${entry.target.id}`) link.setAttribute("aria-current", "location");
+						else link.removeAttribute("aria-current");
+					}
+				}
+			}, { rootMargin: `-${top}px 0px -${innerHeight - top - 1}px` });
+			for (const section of sections) observer.observe(section);
+		};
+		trackSections();
+		window.addEventListener("resize", trackSections);
+	}
+</script>

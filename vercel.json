@@ -1,3 +1,11 @@
 {
-	"installCommand": "corepack enable && corepack prepare pnpm@11.24.0 --activate && pnpm install --frozen-lockfile"
+	"framework": "astro",
+	"installCommand": "corepack enable && corepack prepare pnpm@11.24.0 --activate && pnpm install --frozen-lockfile",
+	"buildCommand": "pnpm build",
+	"outputDirectory": "dist",
+	"redirects": [
+		{ "source": "/favicon.ico", "destination": "/ct.svg", "permanent": true },
+		{ "source": "/logo.png", "destination": "/ct.svg", "permanent": true },
+		{ "source": "/portfolio", "destination": "/", "permanent": true }
+	]
 }

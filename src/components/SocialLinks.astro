@@ -1,0 +1,10 @@
+---
+import { socialLinks } from "../data/profile";
+import Icon from "./Icon.astro";
+---
+
+{socialLinks.map(({name, href, icon}) => (
+	<a href={href} aria-label={name} target="_blank" rel="noopener noreferrer" class="grid size-10 place-items-center rounded-full transition-colors hover:bg-accent">
+		<Icon name={icon} class="size-[21px]" />
+	</a>
+))}

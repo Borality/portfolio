@@ -1,0 +1,79 @@
+@import "tailwindcss" source("../");
+
+@font-face {
+	font-family: "Space Grotesk";
+	src: url("/space-grotesk.woff2") format("woff2");
+	font-weight: 300 700;
+	font-display: swap;
+}
+
+@theme {
+	--font-sans: "Space Grotesk", sans-serif;
+	--color-background: light-dark(#faf9f6, #171715);
+	--color-foreground: light-dark(#191916, #f6f5ee);
+	--color-muted: light-dark(#585854, #b8b7b1);
+	--color-border: light-dark(#deded7, #393936);
+	--color-accent: light-dark(#eeede8, #302f2b);
+	--color-orange: light-dark(#ff5023, #ff6c41);
+	--color-action-hover: light-dark(#41413d, #d4d4ca);
+}
+@layer base {
+	html {
+		color-scheme: light dark;
+		scroll-padding-top: 5.5rem;
+	}
+	* {
+		@apply border-border;
+	}
+	button {
+		cursor: pointer;
+	}
+	:focus-visible {
+		@apply outline-2 outline-offset-4 outline-foreground;
+	}
+}
+
+@layer components {
+	.wrap {
+		@apply mx-auto w-[89%] max-w-[75rem];
+	}
+	.button {
+		@apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors max-[360px]:px-3 lg:min-h-13 lg:gap-4 lg:px-6 lg:text-[15px];
+	}
+	.outline-button {
+		@apply border border-foreground/30 hover:border-foreground hover:bg-accent;
+	}
+	.plot {
+		background:
+			radial-gradient(
+				circle,
+				color-mix(in srgb, currentColor 20%, transparent) 0.8px,
+				transparent 1px
+			)
+			center / 17px 17px;
+		mask-image: radial-gradient(ellipse, black 38%, transparent 74%);
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.reveal {
+			animation: rise 500ms ease-out var(--delay, 0ms) backwards;
+		}
+		.reveal:focus-visible,
+		.reveal:has(:focus-visible) {
+			animation: none;
+		}
+	}
+}
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(18px);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	*,
+	::before,
+	::after {
+		transition: none;
+		animation: none;
+	}
+}
