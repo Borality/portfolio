@@ -6,6 +6,10 @@ if (motion.matches && "IntersectionObserver" in window) {
 			for (const entry of entries) {
 				if (entry.isIntersecting) {
 					entry.target.classList.add("reveal");
+				}
+				if (entry.target.matches("#projects article")) {
+					entry.target.classList.toggle("in-view", entry.isIntersecting);
+				} else if (entry.isIntersecting) {
 					observer.unobserve(entry.target);
 				}
 			}
@@ -17,23 +21,6 @@ if (motion.matches && "IntersectionObserver" in window) {
 	}
 }
 
-if (
-	motion.matches &&
-	matchMedia("(hover: hover) and (pointer: fine)").matches
-) {
-	for (const card of document.querySelectorAll("article")) {
-		card.addEventListener("pointermove", (event) => {
-			if (!motion.matches || event.pointerType !== "mouse") return;
-			const rect = card.getBoundingClientRect();
-			const x = (event.clientX - rect.left) / rect.width - 0.5;
-			const y = (event.clientY - rect.top) / rect.height - 0.5;
-			card.style.setProperty(
-				"--tilt",
-				`perspective(1000px) rotateX(${-8 * y}deg) rotateY(${8 * x}deg)`,
-			);
-		});
-		card.addEventListener("pointerleave", () => {
-			card.style.removeProperty("--tilt");
-		});
-	}
+for (const image of document.querySelectorAll<HTMLElement>(".project-image")) {
+	image.style.setProperty("--period", `${4 + Math.random() * 2}s`);
 }

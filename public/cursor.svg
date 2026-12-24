@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <title>Orange pointer</title>
+  <g stroke-linejoin="round">
+    <path d="M2 2 21 13 12 14 7 22Z" fill="#191916" stroke="#fff" stroke-width="3"/>
+    <path d="M2 2 21 13 12 14 7 22Z" fill="#ff5023" stroke="#191916" stroke-width="1.5"/>
+  </g>
+</svg>
